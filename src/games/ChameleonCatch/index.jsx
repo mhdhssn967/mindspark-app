@@ -304,8 +304,8 @@ const ChameleonCatchGame = () => {
 
         {/* Right Side: Profile Card (30%) */}
         <div className="flex-[3] bg-white border-l-4 border-[#84cc16] shadow-[-10px_0_30px_rgba(0,0,0,0.5)] flex flex-col relative z-30">
-          <div className="w-full bg-[#f4f4f5] border-b-2 border-gray-200 p-6 flex flex-col items-center justify-center min-h-[220px]">
-            <div className="w-32 h-32 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white z-10 mb-4">
+          <div className="w-full bg-[#f4f4f5] border-b-2 border-gray-200 p-8 flex flex-col items-center justify-center min-h-[260px]">
+            <div className="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white z-10 mb-6">
               <img 
                 src={activeProfile.image} 
                 alt="Profile" 
@@ -314,14 +314,14 @@ const ChameleonCatchGame = () => {
             </div>
             <div className="text-center w-full">
               {completedFields['name'] ? (
-                <h2 className="text-2xl font-black text-[#18181b] animate-[popIn_0.5s_ease-out] font-display tracking-wide">{completedFields['name']}</h2>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-[#18181b] animate-[popIn_0.5s_ease-out] font-display tracking-wide">{completedFields['name']}</h2>
               ) : (
                 <div className="h-8 bg-gray-300 rounded-full w-3/4 mx-auto animate-pulse"></div>
               )}
             </div>
           </div>
 
-          <div className="p-6 flex-1 flex flex-col gap-4 overflow-y-auto bg-[#fafafa]">
+          <div className="p-8 flex-1 flex flex-col gap-6 overflow-y-auto bg-[#fafafa]">
             {PROFILE_FIELDS.slice(1).map(field => {
               const isRevealed = !!completedFields[field.key];
               const isCurrent = phase === 'PLAYING' && PROFILE_FIELDS[fieldIndex]?.key === field.key;
@@ -329,17 +329,17 @@ const ChameleonCatchGame = () => {
               return (
                 <div 
                   key={field.key} 
-                  className={`bg-white rounded-xl p-4 border-2 transition-all duration-300 shadow-sm ${
+                  className={`bg-white rounded-xl p-5 md:p-6 border-2 transition-all duration-300 shadow-sm ${
                     isCurrent ? 'border-[#84cc16] ring-4 ring-[#84cc16]/20 transform scale-[1.02] z-10' : 
                     isRevealed ? 'border-[#a1a1aa]' : 'border-gray-200 opacity-50'
                   }`}
                 >
-                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center justify-between">
+                  <div className="text-xs md:text-sm lg:text-base font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center justify-between">
                     {field.label}
-                    {isRevealed && <Check size={14} className="text-[#84cc16]" strokeWidth={3} />}
+                    {isRevealed && <Check size={20} className="text-[#84cc16]" strokeWidth={4} />}
                   </div>
                   {isRevealed ? (
-                    <div className="text-[#27272a] font-bold text-sm leading-snug animate-[popIn_0.4s_ease-out]">
+                    <div className="text-[#27272a] font-bold text-lg md:text-xl lg:text-2xl leading-snug animate-[popIn_0.4s_ease-out]">
                       {completedFields[field.key]}
                     </div>
                   ) : (

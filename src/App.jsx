@@ -162,7 +162,14 @@ const HomeView = () => {
               onMouseDown={() => setPressed(true)}
               onMouseUp={() => setPressed(false)}
               onMouseLeave={() => setPressed(false)}
-              onClick={() => setGameState('SELECT_CLASS')}
+              onClick={() => {
+                if (document.documentElement.requestFullscreen) {
+                  document.documentElement.requestFullscreen().catch((err) => {
+                    console.warn(`Error attempting to enable fullscreen: ${err.message}`);
+                  });
+                }
+                setGameState('SELECT_CLASS');
+              }}
               className={`ms-btn ms-btn-primary ${pressed ? 'ms-btn-pressed' : ''}`}
             >
               <span>Let's Play</span>
