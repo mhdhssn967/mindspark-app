@@ -15,6 +15,10 @@ import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import IndiaMapGame from './games/IndiaMapGame';
 import TimelineGame from './games/TimelineGame';
 import MatchmakingGame from './games/MatchmakingGame';
+import BirdIdentifierGame from './games/BirdIdentifier/BirdIdentifierGame';
+import BirdEcosystemGame from './games/BirdEcosystem/BirdEcosystemGame';
+import WhoEatsWhatGame from './games/WhoEatsWhat/WhoEatsWhatGame';
+import WhoseNestGame from './games/WhoseNest/WhoseNestGame';
 
 // ---------------------------------------------------------------------------
 // MindSpark — kid-friendly redesign
@@ -76,12 +80,12 @@ const ConfettiPiece = () => {
 
 // Fun floating texts and icons for the homescreen
 const FloatingDecorations = () => {
-  const ui1 = new URL('./assets/uiimages/1.png', import.meta.url).href;
-  const ui2 = new URL('./assets/uiimages/2.png', import.meta.url).href;
-  const ui3 = new URL('./assets/uiimages/3.png', import.meta.url).href;
-  const ui4 = new URL('./assets/uiimages/4.png', import.meta.url).href;
-  const ui5 = new URL('./assets/uiimages/5.png', import.meta.url).href;
-  const ui6 = new URL('./assets/uiimages/6.png', import.meta.url).href;
+  const ui1 = new URL('./assets/uiimages/1.webp', import.meta.url).href;
+  const ui2 = new URL('./assets/uiimages/2.webp', import.meta.url).href;
+  const ui3 = new URL('./assets/uiimages/3.webp', import.meta.url).href;
+  const ui4 = new URL('./assets/uiimages/4.webp', import.meta.url).href;
+  const ui5 = new URL('./assets/uiimages/5.webp', import.meta.url).href;
+  const ui6 = new URL('./assets/uiimages/6.webp', import.meta.url).href;
 
   return (
     <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -153,7 +157,7 @@ const HomeView = () => {
             <div className="ms-tape ms-tape-right" />
 
             <img 
-              src="/logo.png?v=3" 
+              src="/logo.webp?v=3" 
               alt="MindSpark Logo" 
               className="w-72 max-w-[80%] mx-auto mb-4 drop-shadow-md" 
             />
@@ -213,6 +217,14 @@ const GamePlayView = () => {
         return <TimelineGame />;
       case 'MatchmakingGame':
         return <MatchmakingGame />;
+      case 'BirdIdentifier':
+        return <BirdIdentifierGame />;
+      case 'BirdEcosystem':
+        return <BirdEcosystemGame />;
+      case 'WhoEatsWhat':
+        return <WhoEatsWhatGame />;
+      case 'WhoseNest':
+        return <WhoseNestGame />;
       default:
         return (
           <div className="ms-card px-10 py-8 text-center">
@@ -235,7 +247,7 @@ const GamePlayView = () => {
         </button>
       </div>
 
-      {gameState === 'PLAYING' && (
+      {gameState === 'PLAYING' && currentGame !== 'BirdIdentifier' && currentGame !== 'BirdEcosystem' && currentGame !== 'WhoEatsWhat' && currentGame !== 'WhoseNest' && (
         <div className={`ms-hud absolute top-8 z-50 ${currentGame === 'ChameleonCatch' ? 'left-[88px] flex-row-reverse' : 'right-8'}`}>
           {currentGame !== 'IndiaMap' && currentGame !== 'TimelineGame' && currentGame !== 'MatchmakingGame' && currentGame !== 'ChameleonCatch' && (
             <div className="ms-hud-pill ms-hud-timer">
@@ -255,7 +267,7 @@ const GamePlayView = () => {
           <div className="ms-card ms-menu-card ms-pop-in" style={{ position: 'relative', overflow: 'hidden' }}>
             <ConfettiPiece />
             <img 
-              src="/logo.png?v=3" 
+              src="/logo.webp?v=3" 
               alt="MindSpark Logo" 
               className="w-48 max-w-[60%] mx-auto mb-4 drop-shadow-md" 
             />

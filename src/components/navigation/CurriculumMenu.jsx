@@ -10,16 +10,38 @@ const getSubjectIcon = (iconStr) => {
   return null;
 };
 
+const classGradients = [
+  'linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%)',
+  'linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%)',
+  'linear-gradient(135deg, #43E97B 0%, #38F9D7 100%)',
+  'linear-gradient(135deg, #FA709A 0%, #FEE140 100%)',
+  'linear-gradient(135deg, #B12A5B 0%, #FF8A78 100%)',
+  'linear-gradient(135deg, #667EEA 0%, #764BA2 100%)',
+  'linear-gradient(135deg, #F093FB 0%, #F5576C 100%)',
+  'linear-gradient(135deg, #F6D365 0%, #FDA085 100%)'
+];
+
 const ClassCard = ({ id, title, onClick }) => {
-  const imageNum = id.replace('class', '');
-  const imageUrl = new URL(`../../assets/classimages/${imageNum}.png`, import.meta.url).href;
+  const num = parseInt(id.replace('class', ''), 10);
+  const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  const romanTitle = `Class ${roman[num - 1] || num}`;
+  const bgGradient = classGradients[(num - 1) % classGradients.length];
+  
   return (
     <button 
       onClick={onClick}
-      className="relative hover:scale-105 active:scale-95 transition-all duration-200 flex flex-col items-center justify-center group"
+      className="relative hover:scale-105 active:scale-95 transition-all duration-300 flex flex-col items-center justify-center group w-full"
     >
-      <div className="ms-card p-3 rounded-[32px] overflow-hidden bg-white hover:border-[#FFC633] transition-colors border-4">
-        <img src={imageUrl} alt={title} className="w-full aspect-square object-cover rounded-2xl group-hover:scale-105 transition-transform duration-300" />
+      <div 
+        className="p-6 rounded-[36px] overflow-hidden hover:ring-4 hover:ring-white/50 hover:shadow-xl transition-all border-4 border-white w-full aspect-square flex items-center justify-center shadow-lg"
+        style={{ 
+          background: bgGradient,
+          boxShadow: '0 14px 0 rgba(61,55,82,0.08), 0 22px 40px rgba(61,55,82,0.14)'
+        }}
+      >
+        <span className="font-display text-5xl text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.3)] group-hover:scale-110 transition-transform duration-300 text-center tracking-wide">
+          {romanTitle}
+        </span>
       </div>
     </button>
   );

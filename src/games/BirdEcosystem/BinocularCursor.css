@@ -1,0 +1,126 @@
+.ecosystem-binocular-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 140px; /* Big enough to clearly see, small enough to be a cursor */
+  height: auto;
+  pointer-events: none; /* Crucial so it doesn't block clicks underneath */
+  z-index: 99999; /* Always on top of everything */
+  
+  /* Center the binocular exactly on the mouse pointer */
+  margin-left: -70px;
+  margin-top: -30px; /* Approximate vertical center of the binocular image */
+  
+  filter: drop-shadow(0 15px 15px rgba(0,0,0,0.5));
+  will-change: transform;
+}
+
+.ecosystem-binocular-cursor img {
+  width: 100%;
+  height: auto;
+  /* Trims off the left and right edges to hide any stray lines from the SVG */
+  clip-path: inset(0 1% 0 1%);
+}
+
+.binocular-tooltip {
+  position: absolute;
+  bottom: 110%; /* Place it nicely above the binocular */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+  color: white;
+  min-width: 140px;
+  /* Bouncy pop-in animation */
+  animation: tooltip-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes tooltip-pop {
+  0% { 
+    opacity: 0; 
+    transform: translateX(-50%) scale(0.3) translateY(40px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateX(-50%) scale(1) translateY(0); 
+  }
+}
+
+.tooltip-img-container {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.tooltip-img-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  clip-path: none; /* override the binocular clip path */
+}
+
+.tooltip-sprite {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  /* background-size and position set in inline styles based on sprite */
+}
+
+.tooltip-name {
+  font-weight: 800;
+  font-size: 18px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.6);
+}
+
+.tooltip-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.tooltip-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 10px;
+}
+
+.tooltip-detail-row {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.tooltip-label {
+  font-weight: 700;
+  color: #ffcc00;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.tooltip-value {
+  color: #fff;
+}

@@ -4,20 +4,20 @@
 // Data for the "Chameleon Catch: Build a Profile" game.
 // ---------------------------------------------------------------------------
 
-import gandhiImg from '../assets/profiles/gandhi.jpg';
-import nehruImg from '../assets/profiles/nehru.jpg';
-import boseImg from '../assets/profiles/bose.jpg';
-import patelImg from '../assets/profiles/patel.jpg';
-import gokhaleImg from '../assets/profiles/gokhale.jpg';
-import naiduImg from '../assets/profiles/naidu.jpg';
-import tilakImg from '../assets/profiles/tilak.jpg';
-import bhagatSinghImg from '../assets/profiles/bhagat-singh.jpg';
-import arunaAsafAliImg from '../assets/profiles/aruna-asaf-ali.jpg';
-import khanAbdulGhaffarKhanImg from '../assets/profiles/khan-abdul-ghaffar-khan.jpg';
-import kelappanImg from '../assets/profiles/kelappan.jpg';
-import ambedkarImg from '../assets/profiles/ambedkar.jpg';
-import tagoreImg from '../assets/profiles/tagore.jpg';
-import bankimChandraImg from '../assets/profiles/bankim-chandra-chatterjee.jpg';
+import gandhiImg from '../assets/profiles/gandhi.webp';
+import nehruImg from '../assets/profiles/nehru.webp';
+import boseImg from '../assets/profiles/bose.webp';
+import patelImg from '../assets/profiles/patel.webp';
+import gokhaleImg from '../assets/profiles/gokhale.webp';
+import naiduImg from '../assets/profiles/naidu.webp';
+import tilakImg from '../assets/profiles/tilak.webp';
+import bhagatSinghImg from '../assets/profiles/bhagat-singh.webp';
+import arunaAsafAliImg from '../assets/profiles/aruna-asaf-ali.webp';
+import khanAbdulGhaffarKhanImg from '../assets/profiles/khan-abdul-ghaffar-khan.webp';
+import kelappanImg from '../assets/profiles/kelappan.webp';
+import ambedkarImg from '../assets/profiles/ambedkar.webp';
+import tagoreImg from '../assets/profiles/tagore.webp';
+import bankimChandraImg from '../assets/profiles/bankim-chandra-chatterjee.webp';
 
 export const PROFILE_FIELDS = [
   { key: 'name', label: 'Name', question: 'Who is this?' },
